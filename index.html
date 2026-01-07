@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Güncelleme</title>
+
+    <!-- Instagram önizleme -->
+    <meta property="og:title" content="Yeni Instagram Özelliği">
+    <meta property="og:description" content="Herkese açıldı, bakmadan geçme">
+    <meta property="og:type" content="website">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        button {
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            background: #111;
+            color: #fff;
+            border: 1px solid #444;
+        }
+        img {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: 999;
+        }
+        #exit {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background: #222;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+<button id="start">DEVAM ET</button>
+
+<img id="scare" src="https://i.imgur.com/vH6v9S3.jpg">
+
+<button id="exit">Çık</button>
+
+<audio id="ambience" loop>
+    <source src="https://www.soundjay.com/misc/sounds/creepy-ambience-1.mp3">
+</audio>
+
+<audio id="scream">
+    <source src="https://www.soundjay.com/human/sounds/scream-01.mp3">
+</audio>
+
+<script>
+    const start = document.getElementById("start");
+    const scare = document.getElementById("scare");
+    const ambience = document.getElementById("ambience");
+    const scream = document.getElementById("scream");
+    const exit = document.getElementById("exit");
+
+    history.pushState(null, "", location.href);
+    window.onpopstate = () => history.pushState(null, "", location.href);
+
+    start.onclick = () => {
+        start.style.display = "none";
+
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+        }
+
+        ambience.volume = 0.3;
+        ambience.play();
+
+        setTimeout(() => {
+            scare.style.display = "block";
+            scream.play();
+        }, 3500);
+
+        setTimeout(() => {
+            exit.style.display = "block";
+        }, 10000);
+    };
+
+    exit.onclick = () => {
+        window.location.href = "https://instagram.com";
+    };
+</script>
+
+</body>
+</html>
